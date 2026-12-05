@@ -727,7 +727,7 @@
       height: 100%;
     }
 
-    /* Faixa Marquee Continua (5 palavras exatas) */
+    /* Faixa Marquee Continua (beneficios de IA sem repeticao visivel) */
     .marquee {
       position: relative;
       z-index: 2;
@@ -735,13 +735,13 @@
       border-top: 1px solid var(--ink-line-strong);
       background-color: rgba(11, 18, 32, 0.82);
       overflow: hidden;
-      padding: clamp(0.9rem, 1.9vw, 1.25rem) 0;
+      padding: clamp(0.9rem, 1.8vw, 1.2rem) 0;
     }
 
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeRun 30s linear infinite;
+      animation: marqueeRun 58s linear infinite;
       will-change: transform;
     }
 
@@ -758,18 +758,18 @@
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      font-size: clamp(1.02rem, 1.9vw, 1.55rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-size: clamp(0.94rem, 1.5vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--ink-text);
       white-space: nowrap;
-      padding: 0 clamp(0.95rem, 2.2vw, 1.85rem);
+      padding: 0 clamp(0.85rem, 1.9vw, 1.45rem);
     }
 
     .marquee-dot {
       color: var(--accent);
       font-weight: 800;
-      font-size: clamp(1.05rem, 2vw, 1.6rem);
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
       line-height: 1;
     }
 
@@ -1548,7 +1548,8 @@
         row-gap: 0.5rem;
       }
 
-      .marquee-group[aria-hidden="true"] {
+      .marquee-group[aria-hidden="true"],
+      .marquee-group .marquee-dot:last-child {
         display: none;
       }
 
@@ -1665,50 +1666,58 @@
         </div>
       </div>
 
-      <div class="marquee">
+      <div class="marquee" aria-label="Benefícios da IA aplicada em empresas">
         <div class="marquee-track">
           <div class="marquee-group">
-            <span class="marquee-item">E-mail</span>
+            <span class="marquee-item">Atendimento 24h</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Agenda</span>
+            <span class="marquee-item">Respostas imediatas</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Arquivos</span>
+            <span class="marquee-item">Mais tempo para vender</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">WhatsApp</span>
+            <span class="marquee-item">Rotina automatizada</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Busca</span>
+            <span class="marquee-item">Prazos em dia</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">E-mail</span>
+            <span class="marquee-item">Documentos organizados</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Agenda</span>
+            <span class="marquee-item">Decisões com clareza</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Arquivos</span>
+            <span class="marquee-item">Equipe focada no cliente</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">WhatsApp</span>
+            <span class="marquee-item">Processos padronizados</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
-            <span class="marquee-item">Busca</span>
+            <span class="marquee-item">Operação ágil</span>
+            <span class="marquee-dot" aria-hidden="true">·</span>
+            <span class="marquee-item">Acompanhamento contínuo</span>
+            <span class="marquee-dot" aria-hidden="true">·</span>
+            <span class="marquee-item">Gestão simplificada</span>
             <span class="marquee-dot" aria-hidden="true">·</span>
           </div>
           <div class="marquee-group" aria-hidden="true">
-            <span class="marquee-item">E-mail</span>
+            <span class="marquee-item">Atendimento 24h</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Agenda</span>
+            <span class="marquee-item">Respostas imediatas</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Arquivos</span>
+            <span class="marquee-item">Mais tempo para vender</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">WhatsApp</span>
+            <span class="marquee-item">Rotina automatizada</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Busca</span>
+            <span class="marquee-item">Prazos em dia</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">E-mail</span>
+            <span class="marquee-item">Documentos organizados</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Agenda</span>
+            <span class="marquee-item">Decisões com clareza</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Arquivos</span>
+            <span class="marquee-item">Equipe focada no cliente</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">WhatsApp</span>
+            <span class="marquee-item">Processos padronizados</span>
             <span class="marquee-dot">·</span>
-            <span class="marquee-item">Busca</span>
+            <span class="marquee-item">Operação ágil</span>
+            <span class="marquee-dot">·</span>
+            <span class="marquee-item">Acompanhamento contínuo</span>
+            <span class="marquee-dot">·</span>
+            <span class="marquee-item">Gestão simplificada</span>
             <span class="marquee-dot">·</span>
           </div>
         </div>
