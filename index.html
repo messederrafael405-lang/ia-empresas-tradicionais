@@ -774,6 +774,128 @@
     }
 
     /* =========================================================
+       AMBIENTACAO VISUAL POR RAMO + PALCOS 3D INTERATIVOS
+       ========================================================= */
+    #quem-faz {
+      background-image:
+        radial-gradient(rgba(16, 36, 62, 0.085) 1px, transparent 1px),
+        radial-gradient(circle at 14% 72%, rgba(20, 184, 166, 0.065) 0%, transparent 46%);
+      background-size: 28px 28px, 100% 100%;
+    }
+
+    #clinica {
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 71px,
+          rgba(16, 36, 62, 0.028) 71px,
+          rgba(16, 36, 62, 0.028) 72px
+        ),
+        radial-gradient(circle at 84% 16%, rgba(20, 184, 166, 0.07) 0%, transparent 42%);
+    }
+
+    #construtora {
+      background-image:
+        linear-gradient(rgba(16, 36, 62, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 36, 62, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(16, 36, 62, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 36, 62, 0.075) 1px, transparent 1px);
+      background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
+      background-position: -1px -1px;
+    }
+
+    .scene-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .scene-stage::before,
+    .scene-stage::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: opacity 0.3s ease;
+    }
+
+    .scene-stage::before {
+      top: 6px;
+      left: 6px;
+      border-top: 1.5px solid var(--accent-deep);
+      border-left: 1.5px solid var(--accent-deep);
+    }
+
+    .scene-stage::after {
+      right: 6px;
+      bottom: 6px;
+      border-right: 1.5px solid var(--accent-deep);
+      border-bottom: 1.5px solid var(--accent-deep);
+    }
+
+    .scene-stage-dark::before {
+      border-top-color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .scene-stage-dark::after {
+      border-right-color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .scene-stage:hover::before,
+    .scene-stage:hover::after {
+      opacity: 0.9;
+    }
+
+    @media (hover: hover) {
+      .scene-stage {
+        cursor: grab;
+      }
+
+      .scene-stage.is-dragging {
+        cursor: grabbing;
+      }
+    }
+
+    .scene-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene-stage-sticky {
+      margin-top: clamp(1.5rem, 3.2vh, 2.4rem);
+      height: clamp(210px, 27vh, 275px);
+      max-width: 340px;
+    }
+
+    .chapter-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 390px);
+      align-items: center;
+      gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .chapter-head-split .scene-stage {
+      height: clamp(195px, 23vw, 260px);
+    }
+
+    .scene-stage-imob {
+      width: clamp(270px, 33vw, 400px);
+      height: clamp(190px, 22vw, 250px);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
        01 / QUEM FAZ — SPLIT STICKY COM DESTAQUE PARA E-COMMERCE
        ========================================================= */
     .sticky-layout {
@@ -904,7 +1026,7 @@
     }
 
     .wide-title {
-      font-size: clamp(2.35rem, 7.2vw, 6.4rem);
+      font-size: clamp(2.35rem, 6.4vw, 5.7rem);
       max-width: 14ch;
     }
 
@@ -1098,10 +1220,10 @@
     .imob-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 1rem 2rem;
-      margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
+      gap: 1.25rem 2.25rem;
+      margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
     }
 
     .imob-title {
@@ -1422,7 +1544,25 @@
 
       .sticky-layout {
         grid-template-columns: 1fr;
-        gap: 2.25rem;
+        gap: 1.75rem;
+      }
+
+      .chapter-head-split {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+        margin-bottom: 1.65rem;
+      }
+
+      .chapter-head-split .scene-stage,
+      .scene-stage-sticky,
+      .scene-stage-imob {
+        width: 100%;
+        max-width: 100%;
+        height: 195px;
+      }
+
+      .scene-stage-sticky {
+        margin-top: 1.25rem;
       }
 
       .case-clinic {
@@ -1742,6 +1882,10 @@
             <span class="rail-bar"></span>
             <span class="rail-bar"></span>
           </div>
+
+          <div class="scene-stage scene-stage-sticky" data-scene-wrap="epi" aria-hidden="true">
+            <canvas class="scene-canvas" id="canvas-epi"></canvas>
+          </div>
         </div>
 
         <div class="editorial-stack" data-stack="quem-faz">
@@ -1777,14 +1921,20 @@
     <!-- 02 / CLINICA ODONTOLOGICA (NOTA DE ESTUDO QUIETA + LISTA EDITORIAL) -->
     <section class="chapter theme-white" id="clinica" data-theme="light" aria-labelledby="cap-02-title">
       <div class="container">
-        <div class="chapter-head-wide">
-          <div class="kicker-row" data-reveal>
-            <span class="chapter-num" aria-hidden="true">02</span>
-            <span class="chapter-slash" aria-hidden="true">/</span>
-            <p class="kicker">COMO A IA AJUDA</p>
+        <div class="chapter-head-split">
+          <div>
+            <div class="kicker-row" data-reveal>
+              <span class="chapter-num" aria-hidden="true">02</span>
+              <span class="chapter-slash" aria-hidden="true">/</span>
+              <p class="kicker">COMO A IA AJUDA</p>
+            </div>
+
+            <h2 class="display-title wide-title" id="cap-02-title" data-reveal>Clínica odontológica</h2>
           </div>
 
-          <h2 class="display-title wide-title" id="cap-02-title" data-reveal>Clínica odontológica</h2>
+          <div class="scene-stage" data-scene-wrap="clinica" aria-hidden="true">
+            <canvas class="scene-canvas" id="canvas-clinica"></canvas>
+          </div>
         </div>
 
         <div class="case-clinic" data-reveal>
@@ -1863,6 +2013,10 @@
               </div>
               <h2 class="display-title imob-title" id="cap-03-title" data-reveal>Imobiliária</h2>
             </div>
+
+            <div class="scene-stage scene-stage-dark scene-stage-imob" data-scene-wrap="imob" aria-hidden="true">
+              <canvas class="scene-canvas" id="canvas-imob"></canvas>
+            </div>
           </div>
 
           <div class="metric-showcase">
@@ -1916,14 +2070,20 @@
     <!-- 04 / CONSTRUTORA (FLUXO 1 · 2 · 3 + LISTA EDITORIAL) -->
     <section class="chapter theme-paper" id="construtora" data-theme="light" aria-labelledby="cap-04-title">
       <div class="container">
-        <div class="chapter-head-wide">
-          <div class="kicker-row" data-reveal>
-            <span class="chapter-num" aria-hidden="true">04</span>
-            <span class="chapter-slash" aria-hidden="true">/</span>
-            <p class="kicker">COMO A IA AJUDA</p>
+        <div class="chapter-head-split">
+          <div>
+            <div class="kicker-row" data-reveal>
+              <span class="chapter-num" aria-hidden="true">04</span>
+              <span class="chapter-slash" aria-hidden="true">/</span>
+              <p class="kicker">COMO A IA AJUDA</p>
+            </div>
+
+            <h2 class="display-title wide-title" id="cap-04-title" data-reveal>Construtora</h2>
           </div>
 
-          <h2 class="display-title wide-title" id="cap-04-title" data-reveal>Construtora</h2>
+          <div class="scene-stage" data-scene-wrap="obra" aria-hidden="true">
+            <canvas class="scene-canvas" id="canvas-obra"></canvas>
+          </div>
         </div>
 
         <div class="flow-block">
@@ -2324,11 +2484,16 @@
           radarCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
+        if (typeof resizeIndustryScenes === 'function') {
+          resizeIndustryScenes(dpr);
+        }
+
         buildSculpture();
         if (prefersReduced) {
           bloom = 1;
           renderHero(0);
           renderRadar(0);
+          if (typeof renderIndustryScenes === 'function') renderIndustryScenes(0);
         }
       }
 
@@ -2511,6 +2676,945 @@
         }
       }
 
+      /* 6. Motor 3D leve em Canvas 2D + 4 cenarios exclusivos por ramo */
+      var LX = -0.42, LY = -0.68, LZ = -0.60;
+      var LLEN = Math.hypot(LX, LY, LZ);
+      LX /= LLEN; LY /= LLEN; LZ /= LLEN;
+
+      function rgbMix(a, b, t) {
+        return [
+          Math.round(a[0] + (b[0] - a[0]) * t),
+          Math.round(a[1] + (b[1] - a[1]) * t),
+          Math.round(a[2] + (b[2] - a[2]) * t)
+        ];
+      }
+
+      function addPoly(prims, pts, style) {
+        prims.push({ type: 'poly', pts: pts, style: style });
+      }
+
+      function addLine(prims, p0, p1, color, width, dash) {
+        prims.push({ type: 'line', p0: p0, p1: p1, color: color, width: width || 1, dash: dash || null });
+      }
+
+      function addNode(prims, p, radius, color, halo) {
+        prims.push({ type: 'node', p: p, radius: radius || 3, color: color, halo: halo || null });
+      }
+
+      function addBox(prims, cx, cy, cz, sx, sy, sz, style, skipFaces) {
+        var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+        var v = [
+          [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+          [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+          [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+          [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+        ];
+        var faces = [
+          [0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7],
+          [1, 5, 6, 2], [4, 5, 1, 0], [3, 2, 6, 7]
+        ];
+        for (var i = 0; i < faces.length; i++) {
+          if (skipFaces && skipFaces[i]) continue;
+          var f = faces[i];
+          addPoly(prims, [v[f[0]], v[f[1]], v[f[2]], v[f[3]]], style);
+        }
+      }
+
+      function orthoBasis(dx, dy, dz) {
+        var len = Math.hypot(dx, dy, dz) || 1;
+        var ux = dx / len, uy = dy / len, uz = dz / len;
+        var refX = Math.abs(uy) > 0.9 ? 1 : 0;
+        var refY = Math.abs(uy) > 0.9 ? 0 : 1;
+        var refZ = 0;
+        var ax = uy * refZ - uz * refY;
+        var ay = uz * refX - ux * refZ;
+        var az = ux * refY - uy * refX;
+        var al = Math.hypot(ax, ay, az) || 1;
+        ax /= al; ay /= al; az /= al;
+        var bx = uy * az - uz * ay;
+        var by = uz * ax - ux * az;
+        var bz = ux * ay - uy * ax;
+        return { u: [ux, uy, uz], a: [ax, ay, az], b: [bx, by, bz] };
+      }
+
+      function addTube(prims, p0, p1, r0, r1, segs, style, capEnds) {
+        var basis = orthoBasis(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]);
+        var ring0 = [], ring1 = [];
+        for (var i = 0; i < segs; i++) {
+          var ang = (i / segs) * Math.PI * 2;
+          var ca = Math.cos(ang), sa = Math.sin(ang);
+          var ox = basis.a[0] * ca + basis.b[0] * sa;
+          var oy = basis.a[1] * ca + basis.b[1] * sa;
+          var oz = basis.a[2] * ca + basis.b[2] * sa;
+          ring0.push([p0[0] + ox * r0, p0[1] + oy * r0, p0[2] + oz * r0]);
+          ring1.push([p1[0] + ox * r1, p1[1] + oy * r1, p1[2] + oz * r1]);
+        }
+        for (var j = 0; j < segs; j++) {
+          var nxt = (j + 1) % segs;
+          addPoly(prims, [ring0[j], ring0[nxt], ring1[nxt], ring1[j]], style);
+        }
+        if (capEnds) {
+          addPoly(prims, ring0.slice().reverse(), style);
+          addPoly(prims, ring1, style);
+        }
+      }
+
+      function addDisc(prims, center, normal, radius, segs, style) {
+        var basis = orthoBasis(normal[0], normal[1], normal[2]);
+        var pts = [];
+        for (var i = 0; i < segs; i++) {
+          var ang = (i / segs) * Math.PI * 2;
+          var ca = Math.cos(ang), sa = Math.sin(ang);
+          pts.push([
+            center[0] + (basis.a[0] * ca + basis.b[0] * sa) * radius,
+            center[1] + (basis.a[1] * ca + basis.b[1] * sa) * radius,
+            center[2] + (basis.a[2] * ca + basis.b[2] * sa) * radius
+          ]);
+        }
+        addPoly(prims, pts, style);
+      }
+
+      function renderPrimitives3D(ctx, w, h, prims, yaw, pitch, scaleFactor, yShift, shadowColor) {
+        ctx.clearRect(0, 0, w, h);
+        var cx = w * 0.5;
+        var cy = h * (0.5 + (yShift || 0));
+        var unit = Math.min(w * 0.44, h * 0.46) * (scaleFactor || 1);
+        if (unit < 16) return;
+
+        var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        var cosX = Math.cos(pitch), sinX = Math.sin(pitch);
+        var fov = 6.2;
+        var camDist = 5.4;
+
+        /* Sombra suave ancorando o objeto 3D no palco */
+        if (shadowColor) {
+          var shY = cy + unit * 0.96;
+          var shRx = unit * 1.12;
+          var shRy = unit * 0.24;
+          var sg = ctx.createRadialGradient(cx, shY, shRx * 0.05, cx, shY, shRx);
+          sg.addColorStop(0, shadowColor);
+          sg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.save();
+          ctx.translate(cx, shY);
+          ctx.scale(1, shRy / shRx);
+          ctx.beginPath();
+          ctx.arc(0, 0, shRx, 0, Math.PI * 2);
+          ctx.fillStyle = sg;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function xform(p) {
+          var r = rotate3D(p[0], p[1], p[2], cosY, sinY, cosX, sinX);
+          var sc = fov / (fov + r.z + camDist);
+          return { x: r.x, y: r.y, z: r.z, sx: cx + r.x * unit * sc, sy: cy + r.y * unit * sc, sc: sc };
+        }
+
+        var drawList = [];
+
+        for (var i = 0; i < prims.length; i++) {
+          var pr = prims[i];
+          if (pr.type === 'poly') {
+            var tPts = [];
+            var zSum = 0;
+            for (var k = 0; k < pr.pts.length; k++) {
+              var tp = xform(pr.pts[k]);
+              tPts.push(tp);
+              zSum += tp.z;
+            }
+            var v0 = tPts[0], v1 = tPts[1], v2 = tPts[2];
+            var e1x = v1.x - v0.x, e1y = v1.y - v0.y, e1z = v1.z - v0.z;
+            var e2x = v2.x - v0.x, e2y = v2.y - v0.y, e2z = v2.z - v0.z;
+            var nx = e1y * e2z - e1z * e2y;
+            var ny = e1z * e2x - e1x * e2z;
+            var nz = e1x * e2y - e1y * e2x;
+            var nl = Math.hypot(nx, ny, nz) || 1;
+            nx /= nl; ny /= nl; nz /= nl;
+            if (nz > 0) { nx = -nx; ny = -ny; nz = -nz; }
+            var dot = Math.max(0, nx * LX + ny * LY + nz * LZ);
+            var spec = Math.pow(dot, 7) * (pr.style.spec || 0.14);
+            drawList.push({
+              type: 'poly',
+              z: zSum / tPts.length + (pr.style.zBias || 0),
+              pts: tPts,
+              dot: dot,
+              spec: spec,
+              style: pr.style
+            });
+          } else if (pr.type === 'line') {
+            var a = xform(pr.p0);
+            var b = xform(pr.p1);
+            drawList.push({
+              type: 'line',
+              z: (a.z + b.z) * 0.5 - 0.015,
+              a: a, b: b,
+              color: pr.color,
+              width: pr.width,
+              dash: pr.dash
+            });
+          } else if (pr.type === 'node') {
+            var n = xform(pr.p);
+            drawList.push({
+              type: 'node',
+              z: n.z - 0.03,
+              n: n,
+              radius: pr.radius,
+              color: pr.color,
+              halo: pr.halo
+            });
+          }
+        }
+
+        drawList.sort(function (a, b) { return b.z - a.z; });
+
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        for (var d = 0; d < drawList.length; d++) {
+          var it = drawList[d];
+          if (it.type === 'poly') {
+            var st = it.style;
+            ctx.beginPath();
+            ctx.moveTo(it.pts[0].sx, it.pts[0].sy);
+            for (var p = 1; p < it.pts.length; p++) {
+              ctx.lineTo(it.pts[p].sx, it.pts[p].sy);
+            }
+            ctx.closePath();
+
+            if (st.fill !== false) {
+              var shade = Math.min(1, 0.14 + it.dot * 0.86);
+              var col = shade < 0.55
+                ? rgbMix(st.shadow, st.base, shade / 0.55)
+                : rgbMix(st.base, st.hi, (shade - 0.55) / 0.45);
+              if (it.spec > 0.01) {
+                col = rgbMix(col, [255, 255, 255], Math.min(0.65, it.spec));
+              }
+              var alpha = st.alpha !== undefined ? st.alpha : 0.94;
+              ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha + ')';
+              ctx.fill();
+            }
+
+            if (st.stroke) {
+              ctx.strokeStyle = st.stroke;
+              ctx.lineWidth = st.strokeWidth || 0.85;
+              ctx.stroke();
+            }
+          } else if (it.type === 'line') {
+            ctx.save();
+            if (it.dash) ctx.setLineDash(it.dash);
+            ctx.beginPath();
+            ctx.moveTo(it.a.sx, it.a.sy);
+            ctx.lineTo(it.b.sx, it.b.sy);
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = Math.max(0.7, it.width * ((it.a.sc + it.b.sc) * 0.5));
+            ctx.stroke();
+            ctx.restore();
+          } else if (it.type === 'node') {
+            var rad = Math.max(1.8, it.radius * it.n.sc);
+            if (it.halo) {
+              var hg = ctx.createRadialGradient(it.n.sx, it.n.sy, 0, it.n.sx, it.n.sy, rad * 3.1);
+              hg.addColorStop(0, it.halo);
+              hg.addColorStop(1, 'rgba(20, 184, 166, 0)');
+              ctx.fillStyle = hg;
+              ctx.beginPath();
+              ctx.arc(it.n.sx, it.n.sy, rad * 3.1, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.beginPath();
+            ctx.arc(it.n.sx, it.n.sy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = it.color;
+            ctx.fill();
+          }
+        }
+      }
+
+      /* Cenario 01: Capacete de EPI 3D + Engrenagem de Automacao + Orbita */
+      function buildEpiScene(timeSec) {
+        var prims = [];
+        var shellStyle = {
+          shadow: [132, 152, 174],
+          base: [214, 226, 236],
+          hi: [252, 254, 255],
+          stroke: 'rgba(16, 36, 62, 0.24)',
+          strokeWidth: 0.75,
+          spec: 0.22,
+          alpha: 0.96
+        };
+        var ridgeStyle = {
+          shadow: [11, 86, 82],
+          base: [15, 118, 110],
+          hi: [45, 212, 191],
+          stroke: 'rgba(11, 18, 32, 0.3)',
+          strokeWidth: 0.8,
+          spec: 0.28,
+          alpha: 0.98
+        };
+        var brimStyle = {
+          shadow: [92, 112, 136],
+          base: [168, 184, 200],
+          hi: [232, 240, 246],
+          stroke: 'rgba(16, 36, 62, 0.32)',
+          strokeWidth: 0.85,
+          spec: 0.18,
+          alpha: 0.96
+        };
+        var gearStyle = {
+          shadow: [15, 36, 62],
+          base: [38, 66, 98],
+          hi: [120, 156, 186],
+          stroke: 'rgba(20, 184, 166, 0.45)',
+          strokeWidth: 0.8,
+          spec: 0.22,
+          alpha: 0.95
+        };
+
+        var ox = -0.16, oy = 0.22;
+        var segs = 16, rings = 5;
+        var grid = [];
+        for (var r = 0; r <= rings; r++) {
+          var lat = 0.08 + (r / rings) * (Math.PI * 0.46);
+          var sinL = Math.sin(lat), cosL = Math.cos(lat);
+          var row = [];
+          for (var s = 0; s < segs; s++) {
+            var th = (s / segs) * Math.PI * 2;
+            var x = ox + Math.sin(th) * 0.88 * sinL;
+            var z = Math.cos(th) * 1.04 * sinL;
+            var y = oy - 0.86 * cosL;
+            row.push([x, y, z]);
+          }
+          grid.push(row);
+        }
+
+        /* Tampa do topo do casco */
+        addPoly(prims, grid[0], shellStyle);
+        for (var rr = 0; rr < rings; rr++) {
+          for (var ss = 0; ss < segs; ss++) {
+            var ns = (ss + 1) % segs;
+            addPoly(prims, [grid[rr][ss], grid[rr][ns], grid[rr + 1][ns], grid[rr + 1][ss]], shellStyle);
+          }
+        }
+
+        /* Aba completa + viseira frontal projetada (-Z e frente) */
+        var rimRow = grid[rings];
+        var outerRim = [];
+        for (var bs = 0; bs < segs; bs++) {
+          var bth = (bs / segs) * Math.PI * 2;
+          var frontFactor = Math.max(0, -Math.cos(bth));
+          var peakBoost = Math.pow(frontFactor, 1.55) * 0.42;
+          var rx = 0.99 + peakBoost * 0.14;
+          var rz = 1.15 + peakBoost;
+          var ry = oy + 0.03 + peakBoost * 0.22;
+          outerRim.push([ox + Math.sin(bth) * rx, ry, Math.cos(bth) * rz]);
+        }
+        for (var b = 0; b < segs; b++) {
+          var nb = (b + 1) % segs;
+          addPoly(prims, [rimRow[b], rimRow[nb], outerRim[nb], outerRim[b]], brimStyle);
+        }
+
+        /* Crista estrutural central do capacete de EPI */
+        var ridgeSteps = 8;
+        var prevL = null, prevR = null, prevBL = null, prevBR = null;
+        for (var k = 0; k <= ridgeSteps; k++) {
+          var u = -1 + (k / ridgeSteps) * 2;
+          var arch = Math.sqrt(Math.max(0.04, 1 - u * u * 0.86));
+          var rzPos = u * 0.84;
+          var baseY = oy - 0.86 * arch;
+          var topY = baseY - (0.12 * arch + 0.02);
+          var hwTop = 0.10, hwBot = 0.16;
+          var curL = [ox - hwTop, topY, rzPos];
+          var curR = [ox + hwTop, topY, rzPos];
+          var curBL = [ox - hwBot, baseY + 0.02, rzPos];
+          var curBR = [ox + hwBot, baseY + 0.02, rzPos];
+          if (prevL) {
+            addPoly(prims, [prevL, prevR, curR, curL], ridgeStyle);
+            addPoly(prims, [prevBL, prevL, curL, curBL], brimStyle);
+            addPoly(prims, [prevR, prevBR, curBR, curR], brimStyle);
+          }
+          prevL = curL; prevR = curR; prevBL = curBL; prevBR = curBR;
+        }
+
+        /* Engrenagem 3D de automacao (aneis convexos + 8 dentes) girando visivel ao lado do capacete */
+        var gx = 1.16, gy = -0.26, gz = -0.24;
+        var gAngle = timeSec * 0.9;
+        var teeth = 8;
+        var rIn = 0.13, rMid = 0.28, rOut = 0.39, thick = 0.09;
+        var gSegs = 16;
+        for (var gs = 0; gs < gSegs; gs++) {
+          var ga0 = gAngle + (gs / gSegs) * Math.PI * 2;
+          var ga1 = gAngle + ((gs + 1) / gSegs) * Math.PI * 2;
+          var c0 = Math.cos(ga0), s0 = Math.sin(ga0);
+          var c1 = Math.cos(ga1), s1 = Math.sin(ga1);
+          var fIn0 = [gx + c0 * rIn, gy + s0 * rIn, gz - thick * 0.5];
+          var fIn1 = [gx + c1 * rIn, gy + s1 * rIn, gz - thick * 0.5];
+          var fOut0 = [gx + c0 * rMid, gy + s0 * rMid, gz - thick * 0.5];
+          var fOut1 = [gx + c1 * rMid, gy + s1 * rMid, gz - thick * 0.5];
+          var bOut0 = [gx + c0 * rMid, gy + s0 * rMid, gz + thick * 0.5];
+          var bOut1 = [gx + c1 * rMid, gy + s1 * rMid, gz + thick * 0.5];
+          addPoly(prims, [fIn0, fOut0, fOut1, fIn1], gearStyle);
+          addPoly(prims, [fOut0, fOut1, bOut1, bOut0], gearStyle);
+        }
+        for (var gt = 0; gt < teeth; gt++) {
+          var ta = gAngle + (gt / teeth) * Math.PI * 2;
+          var tw = 0.15;
+          var p0 = [gx + Math.cos(ta - tw) * rMid, gy + Math.sin(ta - tw) * rMid, gz - thick * 0.5];
+          var p1 = [gx + Math.cos(ta + tw) * rMid, gy + Math.sin(ta + tw) * rMid, gz - thick * 0.5];
+          var p2 = [gx + Math.cos(ta + tw * 0.72) * rOut, gy + Math.sin(ta + tw * 0.72) * rOut, gz - thick * 0.5];
+          var p3 = [gx + Math.cos(ta - tw * 0.72) * rOut, gy + Math.sin(ta - tw * 0.72) * rOut, gz - thick * 0.5];
+          var q2 = [p2[0], p2[1], gz + thick * 0.5];
+          var q3 = [p3[0], p3[1], gz + thick * 0.5];
+          addPoly(prims, [p0, p1, p2, p3], gearStyle);
+          addPoly(prims, [p3, p2, q2, q3], ridgeStyle);
+        }
+        addDisc(prims, [gx, gy, gz - thick * 0.56], [0, 0, -1], rIn * 0.78, 10, ridgeStyle);
+
+        /* Orbita tecnica com nos de automacao */
+        var orbSegs = 28;
+        var orbR = 1.44;
+        var prevOrb = null;
+        for (var o = 0; o <= orbSegs; o++) {
+          var oa = (o / orbSegs) * Math.PI * 2;
+          var px = ox + Math.cos(oa) * orbR;
+          var py = oy - 0.12 + Math.sin(oa) * 0.34;
+          var pz = Math.sin(oa) * orbR * 0.92;
+          var curOrb = [px, py, pz];
+          if (prevOrb) {
+            addLine(prims, prevOrb, curOrb, 'rgba(15, 118, 110, 0.28)', 1.05);
+          }
+          prevOrb = curOrb;
+        }
+        for (var n = 0; n < 3; n++) {
+          var na = timeSec * 0.72 + (n * Math.PI * 2) / 3;
+          addNode(
+            prims,
+            [ox + Math.cos(na) * orbR, oy - 0.12 + Math.sin(na) * 0.34, Math.sin(na) * orbR * 0.92],
+            3.4,
+            '#14B8A6',
+            'rgba(20, 184, 166, 0.45)'
+          );
+        }
+        return prims;
+      }
+
+      /* Cenario 02: Dente Molar 3D Perolado + Espelho Clinico Odontologico 3D */
+      function buildClinicaScene(timeSec) {
+        var prims = [];
+        var enamelStyle = {
+          shadow: [168, 190, 210],
+          base: [236, 244, 250],
+          hi: [255, 255, 255],
+          stroke: 'rgba(16, 36, 62, 0.18)',
+          strokeWidth: 0.7,
+          spec: 0.42,
+          alpha: 0.98
+        };
+        var rootStyle = {
+          shadow: [154, 178, 198],
+          base: [222, 234, 244],
+          hi: [248, 252, 255],
+          stroke: 'rgba(16, 36, 62, 0.16)',
+          strokeWidth: 0.65,
+          spec: 0.25,
+          alpha: 0.96
+        };
+        var steelStyle = {
+          shadow: [42, 62, 86],
+          base: [122, 144, 168],
+          hi: [236, 244, 252],
+          stroke: 'rgba(16, 36, 62, 0.28)',
+          strokeWidth: 0.75,
+          spec: 0.36,
+          alpha: 0.98
+        };
+        var mirrorGlass = {
+          shadow: [15, 118, 110],
+          base: [45, 212, 191],
+          hi: [236, 254, 255],
+          stroke: 'rgba(16, 36, 62, 0.45)',
+          strokeWidth: 1.15,
+          spec: 0.55,
+          alpha: 0.95
+        };
+
+        var tx = -0.34, ty = -0.02;
+        var segs = 18;
+        var profile = [
+          { y: -0.82, r: 0.56, cusp: 0.10 },
+          { y: -0.62, r: 0.70, cusp: 0.04 },
+          { y: -0.34, r: 0.67, cusp: 0.00 },
+          { y: -0.08, r: 0.55, cusp: 0.00 },
+          { y: 0.14, r: 0.46, cusp: 0.00 }
+        ];
+        var rings = [];
+        for (var p = 0; p < profile.length; p++) {
+          var row = [];
+          for (var s = 0; s < segs; s++) {
+            var a = (s / segs) * Math.PI * 2;
+            var sq = 1 + 0.095 * Math.cos(4 * a + Math.PI);
+            var rx = profile[p].r * sq;
+            var rz = profile[p].r * 0.86 * sq;
+            var cuspLift = profile[p].cusp * Math.cos(4 * a + Math.PI);
+            row.push([tx + Math.cos(a) * rx, ty + profile[p].y - cuspLift, Math.sin(a) * rz]);
+          }
+          rings.push(row);
+        }
+
+        /* Coroa oclusal com 4 cuspides sutis e sulco central */
+        var centerDip = [tx, ty - 0.69, 0];
+        for (var cs = 0; cs < segs; cs++) {
+          var ncs = (cs + 1) % segs;
+          addPoly(prims, [centerDip, rings[0][cs], rings[0][ncs]], enamelStyle);
+        }
+        for (var pr = 0; pr < rings.length - 1; pr++) {
+          for (var ps = 0; ps < segs; ps++) {
+            var nps = (ps + 1) % segs;
+            addPoly(prims, [rings[pr][ps], rings[pr][nps], rings[pr + 1][nps], rings[pr + 1][ps]], enamelStyle);
+          }
+        }
+
+        /* Duas raizes anatomicas afuniladas */
+        var rootSides = [-1, 1];
+        for (var rs = 0; rs < rootSides.length; rs++) {
+          var side = rootSides[rs];
+          var rootPts = [
+            { x: tx + side * 0.21, y: ty + 0.10, z: 0, r: 0.25 },
+            { x: tx + side * 0.28, y: ty + 0.42, z: side * 0.02, r: 0.21 },
+            { x: tx + side * 0.30, y: ty + 0.74, z: side * 0.03, r: 0.14 },
+            { x: tx + side * 0.24, y: ty + 0.98, z: side * 0.02, r: 0.06 }
+          ];
+          var rSegs = 10;
+          var rGrid = [];
+          for (var rp = 0; rp < rootPts.length; rp++) {
+            var rRow = [];
+            for (var k = 0; k < rSegs; k++) {
+              var ra = (k / rSegs) * Math.PI * 2;
+              rRow.push([
+                rootPts[rp].x + Math.cos(ra) * rootPts[rp].r,
+                rootPts[rp].y,
+                rootPts[rp].z + Math.sin(ra) * rootPts[rp].r * 0.92
+              ]);
+            }
+            rGrid.push(rRow);
+          }
+          for (var rg = 0; rg < rGrid.length - 1; rg++) {
+            for (var rk = 0; rk < rSegs; rk++) {
+              var nrk = (rk + 1) % rSegs;
+              addPoly(prims, [rGrid[rg][rk], rGrid[rg][nrk], rGrid[rg + 1][nrk], rGrid[rg + 1][rk]], rootStyle);
+            }
+          }
+          addPoly(prims, rGrid[rGrid.length - 1], rootStyle);
+        }
+
+        /* Espelho Clinico Odontologico (ferramenta do ramo) em 3D com inclinacao diagonal */
+        var hover = Math.sin(timeSec * 1.45) * 0.05;
+        var hTop = [1.30, -0.80 + hover, 0.22];
+        var hMid = [0.78, 0.12 + hover, -0.14];
+        var stemEnd = [0.54, 0.30 + hover, -0.34];
+        addTube(prims, hTop, hMid, 0.056, 0.048, 8, steelStyle, true);
+        addTube(prims, hMid, stemEnd, 0.032, 0.024, 6, steelStyle, false);
+
+        /* Aneis de empunhadura no cabo do espelho */
+        for (var g = 0; g < 3; g++) {
+          var gt = 0.22 + g * 0.14;
+          var gp = [
+            hTop[0] + (hMid[0] - hTop[0]) * gt,
+            hTop[1] + (hMid[1] - hTop[1]) * gt,
+            hTop[2] + (hMid[2] - hTop[2]) * gt
+          ];
+          addNode(prims, gp, 3.2, '#0F766E', null);
+        }
+
+        /* Cabeca circular reflexiva do espelho bucal + reflexo de luz */
+        var mCenter = [0.42, 0.42 + hover, -0.44];
+        var mNormal = [-0.52, -0.38, -0.76];
+        addDisc(prims, [mCenter[0] + 0.03, mCenter[1] + 0.02, mCenter[2] + 0.03], mNormal, 0.35, 16, steelStyle);
+        addDisc(prims, mCenter, mNormal, 0.30, 16, mirrorGlass);
+        addLine(prims, [mCenter[0] - 0.14, mCenter[1] - 0.10, mCenter[2] - 0.04], [mCenter[0] + 0.08, mCenter[1] + 0.12, mCenter[2] - 0.04], 'rgba(255, 255, 255, 0.85)', 2.1);
+        addLine(prims, [mCenter[0] - 0.04, mCenter[1] - 0.15, mCenter[2] - 0.04], [mCenter[0] + 0.12, mCenter[1] + 0.01, mCenter[2] - 0.04], 'rgba(255, 255, 255, 0.55)', 1.2);
+
+        /* Anel orbital fino de precisao clinica + pulso de agenda */
+        var ringSegs = 28;
+        var prevP = null;
+        for (var o = 0; o <= ringSegs; o++) {
+          var oa = (o / ringSegs) * Math.PI * 2;
+          var pt = [tx + Math.cos(oa) * 1.04, ty - 0.18 + Math.sin(oa) * 0.16, Math.sin(oa) * 0.96];
+          if (prevP) addLine(prims, prevP, pt, 'rgba(15, 118, 110, 0.26)', 1.0);
+          prevP = pt;
+        }
+        var pa = timeSec * 0.9;
+        addNode(
+          prims,
+          [tx + Math.cos(pa) * 1.04, ty - 0.18 + Math.sin(pa) * 0.16, Math.sin(pa) * 0.96],
+          3.4,
+          '#14B8A6',
+          'rgba(20, 184, 166, 0.45)'
+        );
+
+        return prims;
+      }
+
+      /* Cenario 03: Maquete 3D de Casa Moderna + Planta Baixa + 4 Pinos Teal + Chave 3D */
+      function buildImobScene(timeSec) {
+        var prims = [];
+        var baseStyle = {
+          shadow: [12, 22, 38],
+          base: [19, 32, 54],
+          hi: [34, 54, 86],
+          stroke: 'rgba(148, 163, 184, 0.36)',
+          strokeWidth: 0.9,
+          spec: 0.08,
+          alpha: 0.88
+        };
+        var wallStyle = {
+          shadow: [20, 36, 62],
+          base: [38, 60, 94],
+          hi: [76, 110, 150],
+          stroke: 'rgba(226, 232, 240, 0.68)',
+          strokeWidth: 1.05,
+          spec: 0.18,
+          alpha: 0.95
+        };
+        var roofStyle = {
+          shadow: [15, 30, 52],
+          base: [32, 54, 84],
+          hi: [90, 126, 162],
+          stroke: 'rgba(248, 250, 252, 0.82)',
+          strokeWidth: 1.15,
+          spec: 0.28,
+          alpha: 0.96
+        };
+        var windowGlow = {
+          shadow: [15, 118, 110],
+          base: [20, 184, 166],
+          hi: [153, 246, 228],
+          stroke: 'rgba(204, 251, 241, 0.92)',
+          strokeWidth: 0.9,
+          spec: 0.50,
+          alpha: 0.95,
+          zBias: -0.02
+        };
+        var keyStyle = {
+          shadow: [120, 146, 172],
+          base: [208, 224, 238],
+          hi: [255, 255, 255],
+          stroke: 'rgba(20, 184, 166, 0.78)',
+          strokeWidth: 0.95,
+          spec: 0.40,
+          alpha: 0.98
+        };
+
+        var gY = 0.56;
+
+        /* Base da planta baixa em 3D */
+        addBox(prims, 0, gY + 0.03, 0, 2.86, 0.06, 2.28, baseStyle);
+
+        /* Linhas de planta baixa sobre a prancha */
+        for (var gx = -1.2; gx <= 1.21; gx += 0.4) {
+          addLine(prims, [gx, gY - 0.005, -1.04], [gx, gY - 0.005, 1.04], 'rgba(148, 163, 184, 0.18)', 0.75);
+        }
+        for (var gz = -0.9; gz <= 0.91; gz += 0.45) {
+          addLine(prims, [-1.32, gY - 0.005, gz], [1.32, gY - 0.005, gz], 'rgba(148, 163, 184, 0.18)', 0.75);
+        }
+
+        /* Volume principal da casa */
+        addBox(prims, -0.32, gY - 0.36, -0.04, 1.12, 0.72, 0.94, wallStyle);
+
+        /* Telhado duas aguas com beiral + chamine arquitetonica */
+        var rL = -0.98, rR = 0.34, rF = -0.60, rB = 0.52;
+        var eaveY = gY - 0.71, peakY = gY - 1.22, midX = -0.32;
+        addPoly(prims, [[rL + 0.1, eaveY, rF + 0.09], [rR - 0.1, eaveY, rF + 0.09], [midX, peakY + 0.04, rF + 0.09]], wallStyle);
+        addPoly(prims, [[rR - 0.1, eaveY, rB - 0.09], [rL + 0.1, eaveY, rB - 0.09], [midX, peakY + 0.04, rB - 0.09]], wallStyle);
+        addPoly(prims, [[rL, eaveY + 0.03, rF], [midX, peakY, rF], [midX, peakY, rB], [rL, eaveY + 0.03, rB]], roofStyle);
+        addPoly(prims, [[midX, peakY, rF], [rR, eaveY + 0.03, rF], [rR, eaveY + 0.03, rB], [midX, peakY, rB]], roofStyle);
+        addBox(prims, -0.62, peakY + 0.14, 0.18, 0.16, 0.38, 0.16, wallStyle);
+
+        /* Ala moderna anexa (varanda / garagem) */
+        addBox(prims, 0.58, gY - 0.25, 0.06, 0.70, 0.50, 0.74, wallStyle);
+        addBox(prims, 0.58, gY - 0.52, 0.06, 0.78, 0.06, 0.82, roofStyle);
+
+        /* Janelas e portas iluminadas em teal na fachada frontal, lateral e posterior */
+        addPoly(prims, [[-0.72, gY - 0.54, -0.53], [-0.42, gY - 0.54, -0.53], [-0.42, gY - 0.24, -0.53], [-0.72, gY - 0.24, -0.53]], windowGlow);
+        addPoly(prims, [[-0.22, gY - 0.46, -0.53], [0.06, gY - 0.46, -0.53], [0.06, gY - 0.02, -0.53], [-0.22, gY - 0.02, -0.53]], windowGlow);
+        addPoly(prims, [[0.34, gY - 0.40, -0.33], [0.82, gY - 0.40, -0.33], [0.82, gY - 0.12, -0.33], [0.34, gY - 0.12, -0.33]], windowGlow);
+        /* Janela lateral esquerda (-X) e lateral direita (+X) */
+        addPoly(prims, [[-0.90, gY - 0.52, -0.30], [-0.90, gY - 0.52, 0.22], [-0.90, gY - 0.22, 0.22], [-0.90, gY - 0.22, -0.30]], windowGlow);
+        addPoly(prims, [[0.95, gY - 0.38, -0.18], [0.95, gY - 0.38, 0.28], [0.95, gY - 0.12, 0.28], [0.95, gY - 0.12, -0.18]], windowGlow);
+        /* Abertura traseira (+Z) caso o visitante gire 360 graus no mouse */
+        addPoly(prims, [[-0.68, gY - 0.46, 0.45], [-0.04, gY - 0.46, 0.45], [-0.04, gY - 0.12, 0.45], [-0.68, gY - 0.12, 0.45]], windowGlow);
+
+        /* 4 pinos luminosos em teal (alusao visual as 4 casas encontradas) */
+        var pins = [
+          [-1.16, -0.78], [1.14, -0.72], [1.12, 0.78], [-1.14, 0.74]
+        ];
+        for (var pi = 0; pi < pins.length; pi++) {
+          var bob = Math.sin(timeSec * 2.1 + pi * 1.4) * 0.05;
+          var px = pins[pi][0], pz = pins[pi][1];
+          addLine(prims, [px, gY, pz], [px, gY - 0.34 + bob, pz], 'rgba(20, 184, 166, 0.58)', 1.15);
+          addNode(prims, [px, gY - 0.36 + bob, pz], 4.0, '#5EEAD4', 'rgba(20, 184, 166, 0.72)');
+        }
+
+        /* Chave 3D de imovel flutuando em destaque na frente da planta baixa */
+        var ky = gY - 0.22 + Math.sin(timeSec * 1.6) * 0.04;
+        var kz = -0.92;
+        addDisc(prims, [-0.52, ky, kz], [0, 0.28, -0.96], 0.18, 14, keyStyle);
+        addDisc(prims, [-0.52, ky, kz - 0.02], [0, 0.28, -0.96], 0.075, 10, baseStyle);
+        addTube(prims, [-0.35, ky, kz], [0.42, ky, kz], 0.038, 0.038, 6, keyStyle, true);
+        addBox(prims, 0.20, ky + 0.09, kz, 0.07, 0.13, 0.05, keyStyle);
+        addBox(prims, 0.34, ky + 0.11, kz, 0.07, 0.16, 0.05, keyStyle);
+
+        return prims;
+      }
+
+      /* Cenario 04: Grua de Obra (Guindaste) 3D + Estrutura em Construcao + Esquadro Tecnico */
+      function buildObraScene(timeSec) {
+        var prims = [];
+        var padStyle = {
+          shadow: [204, 216, 226],
+          base: [232, 240, 246],
+          hi: [250, 253, 255],
+          stroke: 'rgba(16, 36, 62, 0.25)',
+          strokeWidth: 0.85,
+          spec: 0.08,
+          alpha: 0.92
+        };
+        var slabStyle = {
+          shadow: [148, 168, 188],
+          base: [212, 224, 234],
+          hi: [246, 250, 254],
+          stroke: 'rgba(16, 36, 62, 0.55)',
+          strokeWidth: 0.95,
+          spec: 0.16,
+          alpha: 0.90
+        };
+        var steelDark = {
+          shadow: [12, 28, 48],
+          base: [24, 48, 78],
+          hi: [70, 102, 136],
+          stroke: 'rgba(16, 36, 62, 0.72)',
+          strokeWidth: 0.85,
+          spec: 0.22,
+          alpha: 0.96
+        };
+        var accentBeam = {
+          shadow: [11, 86, 82],
+          base: [15, 118, 110],
+          hi: [45, 212, 191],
+          stroke: 'rgba(11, 18, 32, 0.45)',
+          strokeWidth: 0.9,
+          spec: 0.30,
+          alpha: 0.98
+        };
+        var setSqStyle = {
+          shadow: [15, 118, 110],
+          base: [20, 184, 166],
+          hi: [153, 246, 228],
+          stroke: 'rgba(15, 118, 110, 0.85)',
+          strokeWidth: 1.15,
+          spec: 0.22,
+          alpha: 0.36
+        };
+
+        var gY = 0.74;
+
+        /* Prancha tecnica de obra */
+        addBox(prims, 0, gY + 0.03, 0, 2.94, 0.06, 2.24, padStyle);
+
+        /* Estrutura de edificio em construcao (pilares + 3 lajes) a esquerda */
+        var bx = -0.58, bz = 0.06;
+        var bw = 1.04, bd = 0.86;
+        var levels = [gY - 0.04, gY - 0.44, gY - 0.84];
+        for (var lv = 0; lv < levels.length; lv++) {
+          addBox(prims, bx, levels[lv], bz, bw, 0.06, bd, slabStyle);
+        }
+        /* Pilares verticais subindo alem da ultima laje (arranques de obra) */
+        var colCoords = [
+          [bx - bw * 0.44, bz - bd * 0.42], [bx, bz - bd * 0.42], [bx + bw * 0.44, bz - bd * 0.42],
+          [bx - bw * 0.44, bz + bd * 0.42], [bx, bz + bd * 0.42], [bx + bw * 0.44, bz + bd * 0.42]
+        ];
+        for (var c = 0; c < colCoords.length; c++) {
+          addBox(prims, colCoords[c][0], gY - 0.56, colCoords[c][1], 0.075, 1.12, 0.075, steelDark);
+        }
+        /* Contraventamento estrutural */
+        addLine(prims, [bx - bw * 0.44, levels[0], bz + bd * 0.42], [bx, levels[1], bz + bd * 0.42], 'rgba(15, 118, 110, 0.65)', 1.1);
+        addLine(prims, [bx, levels[0], bz + bd * 0.42], [bx - bw * 0.44, levels[1], bz + bd * 0.42], 'rgba(15, 118, 110, 0.65)', 1.1);
+
+        /* Grua de obra (Guindaste de torre) a direita */
+        var cxPos = 0.68, czPos = -0.06;
+        var mHalf = 0.11;
+        var mTop = gY - 1.56;
+        addBox(prims, cxPos, gY - 0.05, czPos, 0.36, 0.10, 0.36, steelDark);
+
+        /* Torre trelicada com 4 montantes e diagonais em X */
+        var corners = [
+          [cxPos - mHalf, czPos - mHalf], [cxPos + mHalf, czPos - mHalf],
+          [cxPos + mHalf, czPos + mHalf], [cxPos - mHalf, czPos + mHalf]
+        ];
+        for (var mc = 0; mc < 4; mc++) {
+          addLine(prims, [corners[mc][0], gY - 0.08, corners[mc][1]], [corners[mc][0], mTop, corners[mc][1]], 'rgba(16, 36, 62, 0.85)', 1.6);
+        }
+        var bays = 6;
+        for (var bi = 0; bi < bays; bi++) {
+          var y0 = gY - 0.10 - (bi / bays) * (gY - 0.10 - mTop);
+          var y1 = gY - 0.10 - ((bi + 1) / bays) * (gY - 0.10 - mTop);
+          for (var f = 0; f < 4; f++) {
+            var nf = (f + 1) % 4;
+            addLine(prims, [corners[f][0], y0, corners[f][1]], [corners[nf][0], y0, corners[nf][1]], 'rgba(16, 36, 62, 0.55)', 1.0);
+            addLine(prims, [corners[f][0], y0, corners[f][1]], [corners[nf][0], y1, corners[nf][1]], 'rgba(16, 36, 62, 0.48)', 0.9);
+          }
+        }
+
+        /* Lanca giratoria da grua + cabine + estais + viga suspensa */
+        var slew = Math.sin(timeSec * 0.52) * 0.34;
+        var cs = Math.cos(slew), ss = Math.sin(slew);
+        function cranePt(lx, ly, lz) {
+          return [cxPos + lx * cs - lz * ss, mTop + ly, czPos + lx * ss + lz * cs];
+        }
+
+        /* Cabine do operador em teal */
+        var cabA = cranePt(-0.14, 0.14, -0.14);
+        addBox(prims, cabA[0], cabA[1], cabA[2], 0.18, 0.18, 0.18, accentBeam);
+
+        /* Torreta superior (apex) + estais */
+        var apex = cranePt(0, -0.32, 0);
+        var counterTip = cranePt(0.56, 0, 0);
+        addLine(prims, cranePt(-0.1, 0, -0.1), apex, 'rgba(16, 36, 62, 0.85)', 1.4);
+        addLine(prims, cranePt(0.1, 0, 0.1), apex, 'rgba(16, 36, 62, 0.85)', 1.4);
+        addLine(prims, apex, cranePt(-1.18, -0.04, 0), 'rgba(15, 118, 110, 0.8)', 1.15);
+        addLine(prims, apex, cranePt(0.46, -0.02, 0), 'rgba(15, 118, 110, 0.8)', 1.15);
+
+        /* Trelica horizontal da lanca */
+        var jibSegs = 7;
+        for (var js = 0; js < jibSegs; js++) {
+          var x0 = 0.56 - (js / jibSegs) * 2.02;
+          var x1 = 0.56 - ((js + 1) / jibSegs) * 2.02;
+          addLine(prims, cranePt(x0, 0.04, -0.08), cranePt(x1, 0.04, -0.08), 'rgba(16, 36, 62, 0.85)', 1.35);
+          addLine(prims, cranePt(x0, 0.04, 0.08), cranePt(x1, 0.04, 0.08), 'rgba(16, 36, 62, 0.85)', 1.35);
+          addLine(prims, cranePt(x0, -0.09, 0), cranePt(x1, -0.09, 0), 'rgba(16, 36, 62, 0.78)', 1.25);
+          addLine(prims, cranePt(x0, 0.04, -0.08), cranePt(x1, -0.09, 0), 'rgba(16, 36, 62, 0.45)', 0.9);
+          addLine(prims, cranePt(x0, 0.04, 0.08), cranePt(x1, -0.09, 0), 'rgba(16, 36, 62, 0.45)', 0.9);
+        }
+        /* Contrapeso */
+        addBox(prims, counterTip[0], counterTip[1] + 0.06, counterTip[2], 0.24, 0.16, 0.20, steelDark);
+
+        /* Carrinho deslizante + cabo de aco + viga em destaque teal */
+        var trolleyX = -0.84 + Math.sin(timeSec * 0.75) * 0.28;
+        var hoistLen = 0.50 + Math.cos(timeSec * 0.9) * 0.08;
+        var tTop = cranePt(trolleyX, 0.05, 0);
+        var hookPt = cranePt(trolleyX, 0.05 + hoistLen, 0);
+        addLine(prims, tTop, hookPt, 'rgba(16, 36, 62, 0.65)', 1.1);
+        addNode(prims, tTop, 3.0, '#0F766E', null);
+        addBox(prims, hookPt[0], hookPt[1] + 0.05, hookPt[2], 0.48, 0.08, 0.10, accentBeam);
+
+        /* Esquadro tecnico de engenharia apoiado na prancha */
+        var sqY = gY - 0.015;
+        addPoly(prims, [[0.46, sqY, -0.96], [1.32, sqY, -0.96], [1.32, sqY, -0.40]], setSqStyle);
+        addLine(prims, [0.76, sqY - 0.005, -0.85], [1.20, sqY - 0.005, -0.85], 'rgba(15, 118, 110, 0.78)', 0.95);
+        addLine(prims, [1.20, sqY - 0.005, -0.85], [1.20, sqY - 0.005, -0.56], 'rgba(15, 118, 110, 0.78)', 0.95);
+        addLine(prims, [0.76, sqY - 0.005, -0.85], [1.20, sqY - 0.005, -0.56], 'rgba(15, 118, 110, 0.78)', 0.95);
+
+        return prims;
+      }
+
+      var industryScenes = [
+        {
+          id: 'canvas-epi', key: 'epi', builder: buildEpiScene,
+          baseYaw: 0.44, basePitch: 0.24, swaySpeed: 0.52, swayAmp: 0.42, scale: 1.24, yShift: 0.02,
+          shadow: 'rgba(16, 36, 62, 0.14)',
+          el: null, wrap: null, ctx: null, w: 0, h: 0,
+          userYaw: 0, userPitch: 0, velYaw: 0, dragging: false, lastX: 0, lastY: 0
+        },
+        {
+          id: 'canvas-clinica', key: 'clinica', builder: buildClinicaScene,
+          baseYaw: -0.22, basePitch: 0.18, swaySpeed: 0.48, swayAmp: 0.36, scale: 1.22, yShift: 0.0,
+          shadow: 'rgba(16, 36, 62, 0.12)',
+          el: null, wrap: null, ctx: null, w: 0, h: 0,
+          userYaw: 0, userPitch: 0, velYaw: 0, dragging: false, lastX: 0, lastY: 0
+        },
+        {
+          id: 'canvas-imob', key: 'imob', builder: buildImobScene,
+          baseYaw: 0.48, basePitch: 0.34, swaySpeed: 0.44, swayAmp: 0.46, scale: 1.20, yShift: 0.04,
+          shadow: 'rgba(20, 184, 166, 0.24)',
+          el: null, wrap: null, ctx: null, w: 0, h: 0,
+          userYaw: 0, userPitch: 0, velYaw: 0, dragging: false, lastX: 0, lastY: 0
+        },
+        {
+          id: 'canvas-obra', key: 'obra', builder: buildObraScene,
+          baseYaw: -0.44, basePitch: 0.26, swaySpeed: 0.40, swayAmp: 0.34, scale: 1.16, yShift: 0.06,
+          shadow: 'rgba(16, 36, 62, 0.14)',
+          el: null, wrap: null, ctx: null, w: 0, h: 0,
+          userYaw: 0, userPitch: 0, velYaw: 0, dragging: false, lastX: 0, lastY: 0
+        }
+      ];
+
+      industryScenes.forEach(function (sc) {
+        sc.el = document.getElementById(sc.id);
+        if (!sc.el) return;
+        sc.ctx = sc.el.getContext('2d');
+        sc.wrap = sc.el.parentElement;
+
+        /* Girar no mouse sem interferir na rolagem por toque no celular */
+        sc.wrap.addEventListener('pointerdown', function (e) {
+          if (prefersReduced || e.pointerType !== 'mouse') return;
+          sc.dragging = true;
+          sc.lastX = e.clientX;
+          sc.lastY = e.clientY;
+          sc.velYaw = 0;
+          sc.wrap.classList.add('is-dragging');
+          if (sc.wrap.setPointerCapture) sc.wrap.setPointerCapture(e.pointerId);
+        });
+
+        sc.wrap.addEventListener('pointermove', function (e) {
+          if (!sc.dragging) return;
+          var dx = e.clientX - sc.lastX;
+          var dy = e.clientY - sc.lastY;
+          sc.lastX = e.clientX;
+          sc.lastY = e.clientY;
+          sc.userYaw += dx * 0.012;
+          sc.velYaw = dx * 0.004;
+          sc.userPitch = Math.max(-0.48, Math.min(0.48, sc.userPitch + dy * 0.008));
+        });
+
+        function endDrag() {
+          if (!sc.dragging) return;
+          sc.dragging = false;
+          sc.wrap.classList.remove('is-dragging');
+        }
+        sc.wrap.addEventListener('pointerup', endDrag);
+        sc.wrap.addEventListener('pointercancel', endDrag);
+      });
+
+      function resizeIndustryScenes(dpr) {
+        for (var i = 0; i < industryScenes.length; i++) {
+          var sc = industryScenes[i];
+          if (!sc.el || !sc.ctx || !sc.wrap) continue;
+          var rect = sc.wrap.getBoundingClientRect();
+          sc.w = Math.max(1, rect.width);
+          sc.h = Math.max(1, rect.height);
+          sc.el.width = Math.round(sc.w * dpr);
+          sc.el.height = Math.round(sc.h * dpr);
+          sc.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      function renderIndustryScenes(timeSec) {
+        for (var i = 0; i < industryScenes.length; i++) {
+          var sc = industryScenes[i];
+          if (!sc.ctx || sc.w <= 1) continue;
+          var rect = sc.wrap.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > window.innerHeight + 120) continue;
+
+          if (!sc.dragging) {
+            sc.userYaw += sc.velYaw;
+            sc.velYaw *= 0.93;
+            sc.userPitch *= 0.985;
+          }
+
+          var yaw = sc.baseYaw + Math.sin(timeSec * sc.swaySpeed) * sc.swayAmp + sc.userYaw + smoothPtrX * 0.16 + scrollImpulse * 0.012;
+          var pitch = sc.basePitch + sc.userPitch - smoothPtrY * 0.10;
+          var prims = sc.builder(timeSec);
+          renderPrimitives3D(sc.ctx, sc.w, sc.h, prims, yaw, pitch, sc.scale, sc.yShift, sc.shadow);
+        }
+      }
+
       function renderRadar(timeSec) {
         if (!radarCtx || radarW <= 1) return;
         var rect = radarCanvas.parentElement.getBoundingClientRect();
@@ -2560,6 +3664,7 @@
 
         renderHero(timeSec);
         renderRadar(timeSec);
+        renderIndustryScenes(timeSec);
         rafId = window.requestAnimationFrame(tick);
       }
 
@@ -2568,6 +3673,7 @@
           bloom = 1;
           renderHero(0);
           renderRadar(0);
+          renderIndustryScenes(0);
           return;
         }
         if (!rafId) {
@@ -2587,6 +3693,7 @@
           bloom = 1;
           renderHero(0);
           renderRadar(0);
+          renderIndustryScenes(0);
         } else if (!prefersReduced) {
           startLoop();
         }
